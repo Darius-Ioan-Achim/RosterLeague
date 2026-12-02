@@ -517,6 +517,45 @@ public class RequestBean implements Request, Serializable {
         em.createQuery("DELETE FROM League").executeUpdate();
     }
 
+    @Override
+    public void addPointsToTeam(String teamId, int points) {
+        logger.info("addPointsToTeam");
+        Team team = em.find(Team.class, teamId);
+        team.setPoints(team.getPoints() + points);
+    }
+
+    @Override
+    public void resetPoints(String teamId) {
+        logger.info("resetPoints");
+        Team team = em.find(Team.class, teamId);
+        team.setPoints(0);
+    }
+
+    @Override
+    public int getTeamPoints(String teamId) {
+        Team team = em.find(Team.class, teamId);
+        return team.getPoints();
+    }
+
+    @Override
+    public void raiseSalaryOfTeam(String teamId, double amount) {
+        logger.info("raiseSalaryOfTeam");
+        Team team = em.find(Team.class, teamId);
+        for (Player player : team.getPlayers()) {
+            player.setSalary(player.getSalary() + amount);
+        }
+    }
+
+    @Override
+    public void moveTeamToLeague(String teamId, String leagueId) {
+        logger.info("moveTeamToLeague");
+        Team team = em.find(Team.class, teamId);
+        League newLeague = em.find(League.class, leagueId);
+        team.getLeague().dropTeam(team);
+        team.setLeague(newLeague);
+        newLeague.addTeam(team);
+    }
+
     private List<PlayerDetails> copyPlayersToDetails(List<Player> players) {
         List<PlayerDetails> detailsList = new ArrayList<>();
         for (Player player : players) {

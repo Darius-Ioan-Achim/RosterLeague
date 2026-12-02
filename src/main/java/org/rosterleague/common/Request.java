@@ -64,4 +64,15 @@ public interface Request {
     void removeTeam(String teamId);
 
     void clearAllEntities();
+
+    void addPointsToTeam(String teamId, int points);
+
+    void resetPoints(String teamId);
+
+    int getTeamPoints(String teamId);
+
+    void raiseSalaryOfTeam(String teamId, double amount);
+
+    void moveTeamToLeague(String teamId, String leagueId);
+
 }

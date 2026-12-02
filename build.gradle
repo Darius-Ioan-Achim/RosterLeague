@@ -14,8 +14,7 @@ ext {
     junitVersion = '5.10.2'
 }
 
-sourceCompatibility = '21'
-targetCompatibility = '21'
+
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
